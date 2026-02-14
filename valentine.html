@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine MOOOO</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at center, #ff9eb5, #ff4d6d);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* INTRO NAME */
+.intro {
+    position: absolute;
+    color: white;
+    font-size: 50px;
+    font-weight: bold;
+    opacity: 0;
+    animation: fadeIntro 3s forwards;
+}
+
+@keyframes fadeIntro {
+    0% { opacity: 0; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.1); }
+    100% { opacity: 0; transform: scale(1); }
+}
+
+/* ENVELOPE */
+.envelope {
+    position: relative;
+    width: 250px;
+    height: 160px;
+    background: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    margin-top: 20px;
+    display: none;
+    transition: transform 1s;
+}
+
+.flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff4d6d;
+    clip-path: polygon(0 0, 50% 60%, 100% 0);
+    transform-origin: top;
+    transition: transform 1s ease;
+    border-radius: 8px 8px 0 0;
+}
+
+.open .flap {
+    transform: rotateX(180deg);
+}
+
+.open {
+    transform: translateY(-100px);
+}
+
+/* CONTENT */
+.content {
+    opacity: 0;
+    text-align: center;
+    transition: opacity 2s ease;
+}
+
+.show {
+    opacity: 1;
+}
+
+img {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-top: 20px;
+    border: 5px solid white;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 20px #fff,
+                    0 0 40px #ff99aa,
+                    0 0 60px #ff4d6d;
+    }
+    to {
+        box-shadow: 0 0 30px #fff,
+                    0 0 60px #ff4d6d,
+                    0 0 90px #ff1e56;
+    }
+}
+
+h1, p {
+    color: white;
+}
+
+.typewriter {
+    font-size: 20px;
+    margin-top: 10px;
+    padding: 0 20px;
+}
+
+/* HEARTS */
+.heart {
+    position: absolute;
+    color: white;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh); opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="intro" id="intro">Untuk Kamu MOOO 💖</div>
+
+<div class="envelope" onclick="openLetter()" id="envelope">
+    <div class="flap"></div>
+</div>
+
+<div class="content" id="content">
+    <img src="sayang.jpg" alt="Valentine">
+    <h1>Happy Valentine ❤️</h1>
+    <p>14 Februari 2026</p>
+    <div class="typewriter" id="text"></div>
+</div>
+
+<audio id="music" src="Blue.mp3" loop></audio>
+
+<script>
+
+/* Show envelope after intro */
+setTimeout(() => {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("envelope").style.display = "block";
+}, 3000);
+
+let sudahBuka = false;
+
+/* Open letter */
+function openLetter() {
+
+    if (sudahBuka) return;
+    sudahBuka = true;
+
+    document.getElementById("envelope").classList.add("open");
+
+    setTimeout(() => {
+        document.getElementById("content").classList.add("show");
+        typeEffect();
+    }, 1000);
+
+    document.getElementById("music").play();
+}
+
+/* TYPEWRITER MESSAGE */
+const message = 
+"Happy Valentine MOOO 💖\n\n" +
+"Aku cuma mau bilang...\n" +
+"Terima kasih ya udah selalu ada buat aku.\n" +
+"Terima kasih udah sabar ngadepin aku.\n\n" +
+"Aku mungkin belum bisa kasih sesuatu yang mewah.\n" +
+"Aku belum bisa jadi yang paling sempurna.\n\n" +
+"Tapi satu hal yang pasti...\n" +
+"Perasaan aku ke kamu itu beneran tulus.\n\n" +
+"Maaf cuma bisa ngasih kaya gini sayangg 🤍\n\n" +
+"Aku sayang kamu hari ini,\n" +
+"besok,\n" +
+"dan seterusnya ❤️";
+
+let i = 0;
+
+function typeEffect() {
+    if (i < message.length) {
+
+        if (message.charAt(i) === "\n") {
+            document.getElementById("text").innerHTML += "<br>";
+        } else {
+            document.getElementById("text").innerHTML += message.charAt(i);
+        }
+
+        i++;
+        setTimeout(typeEffect, 45);
+    }
+}
+
+/* Hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 300);
+
+</script>
+
+</body>
+</html>
